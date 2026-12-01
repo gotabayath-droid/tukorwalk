@@ -474,15 +474,19 @@ def humans():
 
 def headers():
     h = rd('_headers')
-    G = "https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com https://www.google.com"
+    # Google Website Translator loads scripts, styles, images and data from several google.com / googleapis.com / gstatic.com
+    # hosts and needs 'unsafe-eval' for its own script, so those are allowed with wildcards.
+    GOOG = "https://*.google.com https://*.googleapis.com https://*.gstatic.com"
     csp = ("Content-Security-Policy: default-src 'self'; "
-           "img-src 'self' data: https://pub-073bb9ec0405497288c023970f27deee.r2.dev https://tile.openstreetmap.org https://*.google.com https://*.gstatic.com https://*.googleapis.com; "
-           "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com " + G + "; "
-           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://translate.googleapis.com https://www.gstatic.com; "
-           "font-src 'self' https://fonts.gstatic.com data:; frame-src https://www.google.com https://translate.google.com https://translate.googleapis.com; "
-           "connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.google.com https://*.google.com; "
+           "img-src 'self' data: blob: https://pub-073bb9ec0405497288c023970f27deee.r2.dev https://tile.openstreetmap.org " + GOOG + "; "
+           "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com " + GOOG + "; "
+           "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com " + GOOG + "; "
+           "font-src 'self' https://fonts.gstatic.com data: " + GOOG + "; "
+           "frame-src 'self' " + GOOG + "; "
+           "connect-src 'self' " + GOOG + "; "
            "base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'self'")
-    h = re.sub(r'  Content-Security-Policy:[^\n]*', '  ' + csp, h)
+    h = re.sub(r'  Content-Security-Policy:[^\n]*', lambda m: '  ' + csp, h)
+    h = h.replace('Cross-Origin-Opener-Policy: same-origin\n', 'Cross-Origin-Opener-Policy: same-origin-allow-popups\n')
     h = re.sub(r'\n+# ---------- (?:Static assets|Shared CSS/JS).*\Z', '', h, flags=re.S)
     h += '\n\n# ---------- Shared CSS/JS (same file names are reused, so revalidate daily) ----------\n/assets/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=604800\n'
     wr('_headers', h)
