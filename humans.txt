@@ -6,7 +6,7 @@
   Role: Wrote every guide, walked every route, took every photo
 
 /* SITE */
-  Last update: 2026-12-01
+  Last update: 2026-12-02
   Language: English
   Doctype: HTML5
   Standards: HTML5, CSS3, WCAG 2.1 (AA where possible)
@@ -18,7 +18,7 @@
   Software:
     - Built by hand, no CMS
     - Hosted on Cloudflare (R2 for media)
-    - No analytics, no tracking (a session cookie is set only if a visitor picks a non-English language)
+    - Google Analytics 4 via Cloudflare Zaraz (anonymous visit statistics; consent where required). No ads, no advertising cookies
   Powered by: Feet, coffee, and free public Wi-Fi in Bangkok
 
 /* THANKS */
