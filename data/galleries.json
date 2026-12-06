@@ -141,5 +141,27 @@
    "Ashoka Pillar",
    "<strong>Coming</strong> soon"
   ]
+ },
+ {
+  "id": "ayutthaya-historical-park",
+  "status": "live",
+  "country": "thailand",
+  "flag": "🇹🇭",
+  "city": "ayutthaya",
+  "cityLabel": "Ayutthaya",
+  "date": "2026-12-04",
+  "url": "gallery/thailand/ayutthaya/ayutthaya-historical-park/",
+  "label": "Ayutthaya historical park",
+  "places": 10,
+  "photos": 41,
+  "desc": "The Buddha head in the tree roots, rows of ancient stupas, a giant reclining Buddha and a riverside temple complex: Ayutthaya's historical places in photos.",
+  "image": "https://pub-073bb9ec0405497288c023970f27deee.r2.dev/thailand/ayutthaya/historical-places/wat-mahathat/buddha-head-tree-roots-wat-mahathat-ayutthaya.webp",
+  "alt": "Buddha head entwined in tree roots at Wat Mahathat, Ayutthaya",
+  "stats": [
+   "<strong>10</strong> places",
+   "<strong>41</strong> photos",
+   "<strong>Ayutthaya</strong>"
+  ],
+  "trip": "trips/thailand/ayutthaya/ayutthaya-day-trip-from-bangkok/"
  }
 ]

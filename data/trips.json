@@ -193,5 +193,32 @@
    "Ashoka Pillar",
    "<strong>Coming</strong> soon"
   ]
+ },
+ {
+  "id": "ayutthaya-day-trip-from-bangkok",
+  "status": "live",
+  "country": "thailand",
+  "countryName": "Thailand",
+  "flag": "🇹🇭",
+  "city": "ayutthaya",
+  "cityLabel": "Ayutthaya",
+  "date": "2026-12-04",
+  "url": "trips/thailand/ayutthaya/ayutthaya-day-trip-from-bangkok/",
+  "label": "Ayutthaya day trip from Bangkok",
+  "desc": "A one-day Ayutthaya trip from Bangkok by train: 10 historical places in order, ticket prices, bike rental, real costs and where to stay.",
+  "image": "https://pub-073bb9ec0405497288c023970f27deee.r2.dev/thailand/ayutthaya/historical-places/wat-mahathat/buddha-head-tree-roots-wat-mahathat-ayutthaya.webp",
+  "alt": "Buddha head entwined in tree roots at Wat Mahathat, Ayutthaya, Thailand",
+  "stats": [
+   "<strong>10</strong> places",
+   "<strong>~650฿</strong> day cost",
+   "<strong>1</strong> day"
+  ],
+  "home": [
+   "1 day",
+   "10 places",
+   "Ayutthaya"
+  ],
+  "homeTitle": "Ayutthaya day trip from Bangkok: 10 temples, train and costs",
+  "gallery": "gallery/thailand/ayutthaya/ayutthaya-historical-park/"
  }
 ]

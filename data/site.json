@@ -27,5 +27,18 @@
       "flag": "🇮🇳"
     }
   ],
-  "homeRecentMode": "auto"
+  "homeRecentMode": "auto",
+  "usdRate": 35,
+  "usdNote": "Prices are in Thai baht (฿) with approximate US dollar amounts at about 35฿ = US$1 (rate checked December 2026).",
+  "imageHost": "",
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": "",
+    "pinterest": "https://www.pinterest.com/tukorwalk/",
+    "reddit": "https://www.reddit.com/user/tukorwalk/",
+    "x": "",
+    "linkedin": ""
+  }
 }
