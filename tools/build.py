@@ -188,16 +188,16 @@ def home_head():
     imgsrc, imgalt = first.group(1), first.group(2)
     faqs = [(re.sub(r'<[^>]+>', '', q), re.sub(r'<[^>]+>', '', a)) for q, a in re.findall(r'<details[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>', h, re.S)]
     graph = [
-      {"@type": "Organization", "@id": DOM + "/#org", "name": SITE['name'], "url": DOM + "/", "email": SITE['email'],
+      {"@type": "Organization", "@id": DOM + "/#org", "name": SITE['name'], "url": DOM + "/", "logo": LOGO(), "email": SITE['email'],
        "description": "A one-person, sponsor-free budget travel site with free solo walking guides for Asia: real prices, real walking times and honest notes.",
-       "sameAs": [SITE['mapsProfile']], "knowsAbout": ["Budget travel", "Solo travel", "Walking routes", "Thailand travel", "Sri Lanka travel", "Laos travel", "India travel"],
+       "sameAs": same_as(), "knowsAbout": ["Budget travel", "Solo travel", "Walking routes", "Thailand travel", "Sri Lanka travel", "Laos travel", "India travel"],
        "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": SITE['email'], "availableLanguage": "English"}},
       {"@type": "WebSite", "@id": DOM + "/#website", "url": DOM + "/", "name": SITE['name'], "description": "Free solo budget travel guides, walked on foot, with real costs.", "publisher": {"@id": DOM + "/#org"}, "inLanguage": "en"},
       {"@type": "WebPage", "@id": DOM + "/#webpage", "url": DOM + "/", "name": title, "description": desc, "isPartOf": {"@id": DOM + "/#website"}, "about": {"@id": DOM + "/#org"},
        "primaryImageOfPage": {"@type": "ImageObject", "url": imgsrc, "caption": imgalt}, "dateModified": TODAY, "inLanguage": "en", "audience": {"@type": "Audience", "audienceType": "Solo budget travelers"}},
       {"@type": "ItemList", "name": "Latest trips", "numberOfItems": len(live_trips),
        "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": DOM + "/" + t['url'], "name": t['label']} for i, t in enumerate(live_trips)]},
-      {"@type": "ItemList", "name": "Countries covered by Tuk Or Walk",
+      {"@type": "ItemList", "name": "Countries covered by Tuk Or Walk", "numberOfItems": len(SITE['countries']),
        "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": c['name'], "url": DOM + "/countries/index.html?country=" + c['slug']} for i, c in enumerate(SITE['countries'])]},
     ]
     if faqs: graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
@@ -221,6 +221,7 @@ def home_head():
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <script type="application/ld+json">%(j)s</script>""" % dict(d=DOM, i=imgsrc, a=esc(imgalt), t=title, s=desc, j=json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False))
+    h = re.sub(r'<div class="bg" id="heroBg"[^>]*></div>', lambda m: '<div class="bg" id="heroBg" style="background-image:url(\'%s\')"></div>' % imgsrc, h, count=1)
     a, b = '<!--BUILD:seo-head-->', '<!--/BUILD:seo-head-->'
     if a in h:
         i, j = h.index(a) + len(a), h.index(b); h = h[:i] + '\n  ' + block + '\n  ' + h[j:]
@@ -265,6 +266,11 @@ def sitewide(path):
         tail = re.sub(r'<h1(\s[^>]*)?>(.*?)</h1>', lambda m: '<h2%s>%s</h2>' % ((m.group(1) or '').replace('class="', 'class="stop-title ', 1) if 'class="' in (m.group(1) or '') else ' class="stop-title"' + (m.group(1) or ''), m.group(2)), tail, flags=re.S)
         h = head + tail
         h = h.replace('.hero h1{', '.hero h1,.hero h2.stop-title{').replace('.hero h1 em{', '.hero h1 em,.hero h2.stop-title em{')
+    # BUILD-DEC4 a11y: accessible names must contain the visible text (Lighthouse label-content-name-mismatch)
+    h = h.replace('aria-label="Select Language"', 'aria-label="EN: select language"')
+    h = re.sub(r'\s+aria-label="(?:Open )?Wanderlust Trails[^"]*"', '', h)
+    h = h.replace('aria-label="Help support Tuk Or Walk trips"', 'aria-label="Help my travel: support Tuk Or Walk trips"')
+    h = re.sub(r'(<div class="hero-thumb[^>]*?)\s+aria-label="[^"]*"', r'\1', h)
     # 2. language UI present on every page
     if 'id="langBtn"' not in h:
         h = re.sub(r'(<button class="nav-toggle")', lambda m: LANG_TOP + m.group(1), h, count=1)
@@ -280,6 +286,7 @@ def sitewide(path):
     if h != o: wr(path, h)
 
 
+R2_HOST = 'https://pub-073bb9ec0405497288c023970f27deee.r2.dev'
 SEO = json.load(open('data/seo.json', encoding='utf-8')) if os.path.exists('data/seo.json') else {}
 CRUMB_NAMES = {'trips': 'Trips', 'gallery': 'Gallery', 'countries': 'Countries'}
 DEFAULT_IMG = None
@@ -324,7 +331,7 @@ def seo_pass(path):
     if segs: crumbs.append((CRUMB_NAMES.get(top, leaf) if len(segs) == 1 and top in CRUMB_NAMES else leaf, canon))
     if 'application/ld+json' not in h and path != '404.html':
         ptype = 'AboutPage' if path == 'about.html' else 'ContactPage' if path == 'contact.html' else 'CollectionPage' if path.endswith('index.html') else 'WebPage'
-        g = [{"@type": "Organization", "@id": DOM + "/#org", "name": SITE['name'], "url": DOM + "/", "email": SITE['email'], "sameAs": [SITE['mapsProfile']]},
+        g = [{"@type": "Organization", "@id": DOM + "/#org", "name": SITE['name'], "url": DOM + "/", "logo": LOGO(), "email": SITE['email'], "sameAs": same_as()},
              {"@type": "WebSite", "@id": DOM + "/#website", "url": DOM + "/", "name": SITE['name'], "publisher": {"@id": DOM + "/#org"}, "inLanguage": "en"},
              {"@type": ptype, "@id": canon + "#page", "url": canon, "name": title, "description": desc, "isPartOf": {"@id": DOM + "/#website"}, "about": {"@id": DOM + "/#org"}, "inLanguage": "en", "dateModified": TODAY},
              {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}]
@@ -360,6 +367,12 @@ def perf_and_urls(path):
     h = re.sub(r'(?<=/)index\.html(?=["\'?#])', '', h)
     # --- Google Fonts without blocking the first paint
     h = FONT_RE.sub(lambda m: '<link rel="preload" as="style" href="%s" onload="this.onload=null;this.rel=\'stylesheet\'">\n  <noscript><link rel="stylesheet" href="%s"></noscript>' % (m.group(1), m.group(1)), h)
+    # --- BUILD-DEC4: balloon art moved from an external host (blocked by the CSP) to your R2 .webp files, lazy and described
+    h = re.sub(r'<img src="https://myimgs\.org/storage/images/\d+/(hot-air-balloons?[a-z-]*?)-?\.png" alt="" class="balloon-img (b\d)">',
+               lambda m: '<img src="%s/website/support/help-my-travel/%s.webp" alt="Hot-air balloon illustration" class="balloon-img %s" loading="lazy" decoding="async">' % (R2_HOST, m.group(1), m.group(2)), h)
+    h = re.sub(r'(<img src="[^"]*help-my-travel/[^"]*" )alt="" (class="balloon-img b\d")>', r'\1alt="Hot-air balloon illustration" \2 loading="lazy" decoding="async">', h)
+    h = h.replace('<img id="lbImg" src="" alt="">', '<img id="lbImg" src="" alt="Enlarged photo">')
+    if SITE.get('imageHost'): h = h.replace(R2_HOST, SITE['imageHost'].rstrip('/'))
     # --- newsletter form: no mailto action (avoids a Chrome mixed-content warning)
     h = h.replace(MAILTO_FORM, MAILTO_SUBMIT)
     # --- site.css is inlined into <style id="site-css"> (assets/css/site.css stays the one file you edit)
@@ -478,12 +491,12 @@ def headers():
     # hosts and needs 'unsafe-eval' for its own script, so those are allowed with wildcards.
     GOOG = "https://*.google.com https://*.googleapis.com https://*.gstatic.com"
     csp = ("Content-Security-Policy: default-src 'self'; "
-           "img-src 'self' data: blob: https://pub-073bb9ec0405497288c023970f27deee.r2.dev https://tile.openstreetmap.org " + GOOG + "; "
-           "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com " + GOOG + "; "
+           "img-src 'self' data: blob: https://pub-073bb9ec0405497288c023970f27deee.r2.dev " + (SITE.get('imageHost', '') + " " if SITE.get('imageHost') else "") + "https://tile.openstreetmap.org " + GOOG + "; "
+           "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com " + GOOG + "; "
            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com " + GOOG + "; "
            "font-src 'self' https://fonts.gstatic.com data: " + GOOG + "; "
            "frame-src 'self' " + GOOG + "; "
-           "connect-src 'self' " + GOOG + "; "
+           "connect-src 'self' https://cloudflareinsights.com " + GOOG + "; "
            "base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'self'")
     h = re.sub(r'  Content-Security-Policy:[^\n]*', lambda m: '  ' + csp, h)
     h = h.replace('Cross-Origin-Opener-Policy: same-origin\n', 'Cross-Origin-Opener-Policy: same-origin-allow-popups\n')
@@ -491,8 +504,69 @@ def headers():
     h += '\n\n# ---------- Shared CSS/JS (same file names are reused, so revalidate daily) ----------\n/assets/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=604800\n'
     wr('_headers', h)
 
+# ---------------------------------------------------------------- BUILD-DEC4: USD prices, social links, related links
+# BUILD-DEC4
+def LOGO(): return {"@type": "ImageObject", "url": DOM + "/icon-512.png", "width": 512, "height": 512}
+SOCIAL_NAMES = [('facebook', 'Facebook'), ('instagram', 'Instagram'), ('youtube', 'YouTube'), ('tiktok', 'TikTok'), ('pinterest', 'Pinterest'), ('reddit', 'Reddit'), ('x', 'X'), ('linkedin', 'LinkedIn')]
+def social_links(): return [(n, SITE['social'][k]) for k, n in SOCIAL_NAMES if SITE.get('social', {}).get(k)]
+def same_as(): return [SITE['mapsProfile']] + [u for _, u in social_links()]
+
+USD_RATE = float(SITE.get('usdRate', 35))
+def _usd(v):
+    v = v / USD_RATE
+    return '$' + ('%.2f' % (round(v / 0.05) * 0.05) if v < 10 else '{:,}'.format(int(round(v))))
+_NUM = r'(\d[\d,]*(?:\.\d+)?)'
+_SKIP = r'(?!\s*\(\s*(?:~|≈|about|roughly|approx\.?)?\s*(?:US)?\$)'
+_RSKIP = r'(?!\s*(?:to|–|-|—)\s*\d[\d,.]*\s*฿\s*\(\s*(?:~|≈|about|roughly)?\s*(?:US)?\$)'
+USD_RE = re.compile(r'(?<![\d.,])' + _NUM + r'\s?฿\s*(to|–|-|—)\s*' + _NUM + r'\s?฿' + _SKIP +
+                    r'|(?<![\d.,])' + _NUM + r'\s?฿' + _SKIP + _RSKIP + r'(?!\d)' +
+                    r'|฿\s?' + _NUM + r'(?!\d)' + _SKIP)
+def usd_text(t):
+    val = lambda x: float(x.replace(',', ''))
+    def sub(m):
+        g = m.groups()
+        if g[0] is not None: return '%s (%s %s %s)' % (m.group(0), _usd(val(g[0])), g[1], _usd(val(g[2])))
+        v = val(g[3] if g[3] is not None else g[4])
+        return m.group(0) if v <= 0 else '%s (%s)' % (m.group(0), _usd(v))
+    return USD_RE.sub(sub, t)
+_TOK = re.compile(r'(<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->|<[^>]+>)', re.S | re.I)
+def usd_pass(path):
+    """Adds approximate US dollars after every baht price in the visible text (never in tags, scripts, titles or meta). Safe to re-run."""
+    h = rd(path); i = h.find('<body')
+    if i < 0 or '฿' not in h[i:]: return
+    body = h[i:]
+    nb = ''.join(p if k % 2 else usd_text(p) for k, p in enumerate(_TOK.split(body)))
+    if nb != body: wr(path, h[:i] + nb)
+
+def footer_extras(path):
+    h = rd(path); o = h
+    if '<footer class="site-footer">' not in h: return
+    soc = ''.join('<a href="%s" target="_blank" rel="me noopener noreferrer">%s</a>' % (u, n) for n, u in social_links())
+    blk = '<!--BUILD:social-->' + ('<nav class="footer-nav footer-social" aria-label="Social profiles">%s</nav>' % soc if soc else '') + \
+          '<p class="footer-rate">%s</p>' % esc(SITE.get('usdNote', '')) + '<!--/BUILD:social-->'
+    if '<!--BUILD:social-->' in h:
+        h = re.sub(r'<!--BUILD:social-->.*?<!--/BUILD:social-->', lambda m: blk, h, flags=re.S)
+    else:
+        i = h.index('<footer class="site-footer">'); j = h.find('</nav>', i)
+        if j < 0: return
+        j += len('</nav>'); h = h[:j] + '\n    ' + blk + h[j:]
+    if h != o: wr(path, h)
+
+RELATED = json.load(open('data/related.json', encoding='utf-8')) if os.path.exists('data/related.json') else {}
+def related_links(path):
+    items = RELATED.get(path)
+    if not items: return
+    h = rd(path); o = h; pre = depth_prefix(path)
+    blk = '<!--BUILD:related--><aside class="related-guides"><h2>Related guides</h2><ul>%s</ul></aside><!--/BUILD:related-->' % ''.join('<li><a href="%s%s">%s</a></li>' % (pre, it['url'], esc(it['text'])) for it in items)
+    if '<!--BUILD:related-->' in h:
+        h = re.sub(r'<!--BUILD:related-->.*?<!--/BUILD:related-->', lambda m: blk, h, flags=re.S)
+    elif '</article>' in h: h = h.replace('</article>', blk + '\n  </article>', 1)
+    elif '<div class="bottom-nav-strip' in h: h = h.replace('<div class="bottom-nav-strip', blk + '\n<div class="bottom-nav-strip', 1)
+    if h != o: wr(path, h)
+
+
 if __name__ == '__main__':
     build_trips_page(); build_gallery_page(); build_home(); home_head(); build_countries()
-    for p in all_pages(): sitewide(p); seo_pass(p); perf_and_urls(p); add_guide(p)
+    for p in all_pages(): sitewide(p); seo_pass(p); perf_and_urls(p); footer_extras(p); related_links(p); usd_pass(p); add_guide(p)
     n = sitemap(); llms(); humans(); headers()
     print('built: %d trips (%d live), %d galleries (%d live), %d sitemap URLs' % (len(TRIPS), len(live_trips), len(GALS), len(live_gals), n))
