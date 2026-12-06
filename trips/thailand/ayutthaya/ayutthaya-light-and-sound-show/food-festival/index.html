@@ -249,6 +249,45 @@ main{min-width:0}
 .crumbs li{min-width:0}
 @media (max-width:760px){main table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 
+/* Ayutthaya guide: two-tab bar, place sections, photo strips */
+.ay-tabs{display:flex;gap:.25rem;margin:0 0 1.8rem;border-bottom:1px solid var(--line,#d8c9a8)}
+.ay-tabs a{display:block;padding:.85rem 1.15rem;font-family:var(--sans,Inter,sans-serif);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#5a5044;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.ay-tabs a:hover{color:var(--vermilion,#bf432b)}
+.ay-tabs a[aria-current="page"]{color:var(--jade,#1f3d3a);border-bottom-color:var(--vermilion,#bf432b)}
+@media(max-width:560px){.ay-tabs a{flex:1;text-align:center;padding:.8rem .35rem;font-size:.64rem;letter-spacing:.06em}}
+.tbl.plain tr:last-child td{background:none;font-weight:inherit}
+.place-sec{margin:3rem 0 0;padding-top:2rem;border-top:1px solid var(--line,#d8c9a8)}
+.place-sec h2{margin-top:0}
+.place-sec h2 em{display:block;font-family:var(--sans,Inter,sans-serif);font-style:normal;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#a9843f);font-weight:600;margin-top:.35rem}
+.place-n{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background:var(--jade,#1f3d3a);color:#fff;font-family:var(--sans,Inter,sans-serif);font-size:.85rem;font-weight:700;margin-right:.4rem;vertical-align:middle}
+.place-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.8rem 0 1.4rem}
+.place-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line,#d8c9a8)}
+@media(max-width:560px){.place-photos{grid-template-columns:1fr 1fr}.place-photos img:nth-child(3){grid-column:1/-1;aspect-ratio:16/9}}
+.place-links{font-family:var(--sans,Inter,sans-serif);font-size:.82rem;margin:1rem 0 0}
+.place-links a{color:var(--jade,#1f3d3a);border-bottom:1px solid var(--line,#d8c9a8)}
+.place-links a:hover{color:var(--vermilion,#bf432b)}
+
+/* keep anchored headings clear of the sticky nav */
+h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
+
+/* BUILD-DEC4 css: map facade, social footer, related guides, timetables */
+.map-embed{position:relative;margin:1rem 0 1.6rem;border:1px solid var(--line,#d8c9a8);border-radius:10px;overflow:hidden;background:var(--paper-warm,#ece0c9);aspect-ratio:4/3;max-height:420px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.7rem;text-align:center;padding:1rem}
+.map-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map-embed .map-btn{font-family:var(--sans,Inter,sans-serif);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;background:var(--jade,#1f3d3a);color:#fff;border:0;border-radius:999px;padding:.8rem 1.3rem;cursor:pointer;min-height:44px}
+.map-embed .map-btn:hover{background:var(--vermilion,#bf432b)}
+.map-embed a{font-family:var(--sans,Inter,sans-serif);font-size:.8rem;color:var(--jade,#1f3d3a);border-bottom:1px solid currentColor}
+.map-embed .map-cap{font-family:var(--sans,Inter,sans-serif);font-size:.82rem;font-weight:600;color:var(--ink,#221d18)}
+.footer-social{margin-top:.2rem}
+.footer-rate{font-size:.76rem;color:#d6ccba;max-width:44rem;margin:.5rem auto 0;line-height:1.5}
+.related-guides{margin:2.4rem 0 0;padding:1.2rem 1.4rem;border:1px solid var(--line,#d8c9a8);border-radius:10px;background:var(--paper-warm,#ece0c9)}
+.related-guides h2{margin:0 0 .6rem;font-size:1.15rem}
+.related-guides ul{margin:0;padding-left:1.1rem}
+.details-photos summary{cursor:pointer;font-family:var(--sans,Inter,sans-serif);font-size:.82rem;font-weight:600;color:var(--jade,#1f3d3a);margin:1rem 0 .6rem}
+/* BUILD-DEC4 contrast: darker gold for small labels on light paper, lighter gold in the green nav */
+.eyebrow,.trip-meta>div,.lang-label{color:#7d5f20!important}
+.trip-meta>div strong{color:inherit}
+#stickyNav .sn-brand em{color:#f1cc93}
+
 </style>
 </head>
 <body>
@@ -273,7 +312,8 @@ main{min-width:0}
 </div>
 <div class="bottom-nav-strip fade-in"><a href="../">← The show</a><a class="next-link" href="../../../../../gallery/thailand/ayutthaya/ayutthaya-light-and-sound-show/">Photo gallery →</a></div>
 <div class="bottom-languages notranslate" translate="no"><span class="lang-label">Language</span><a href="#lang-en" class="active">English</a><a href="#lang-zh-CN">中文</a><a href="#lang-hi">हिन्दी</a><a href="#lang-es">Español</a><a href="#lang-fr">Français</a><a href="#lang-ar">العربية</a><a href="#lang-pt">Português</a><a href="#lang-ru">Русский</a><a href="#lang-de">Deutsch</a><a href="#lang-ja">日本語</a><a href="#lang-tr">Türkçe</a><a href="#lang-ko">한국어</a><a href="#lang-ta">தமிழ்</a><a href="#lang-it">Italiano</a><a href="#lang-pl">Polski</a><a href="#lang-nl">Nederlands</a><a href="#lang-si">සිංහල</a><a href="#lang-sv">Svenska</a><a href="#lang-cs">Čeština</a><a href="#lang-da">Dansk</a><a href="#lang-et">Eesti</a></div>
-<div class="subscribe-footer-wrap"><section class="subscribe" id="subscribe" aria-labelledby="subscribe-title"><div class="subscribe-inner"><h2 id="subscribe-title">Get new trips by email</h2><p>One email when a new trip goes live. No spam, no newsletters, no fluff.</p><p class="subscribe-trust"><span class="dot" aria-hidden="true"></span>Trusted by readers of <b>7.3M+</b> Google Maps views</p><form onsubmit="event.preventDefault(); const email = document.getElementById('sub-email').value; window.location.href = 'mailto:' + 'hello' + '@' + 'tukorwalk.com' + '?subject=' + encodeURIComponent('New trip notifications') + '&body=' + encodeURIComponent('Please notify me of new trips at: ' + email);"><div class="field full"><label for="sub-email">Email</label><input id="sub-email" name="Email" type="email" placeholder="your@email.com" required autocomplete="email" inputmode="email"></div><div class="submit-row"><button type="submit">Notify me</button></div></form><p class="privacy-note">We only use your email to send new-trip notifications.<br>No sharing, no marketing. See <a href="/privacy">Privacy</a>.</p></div></section><footer class="site-footer"><nav class="footer-nav" aria-label="Footer navigation"><a href="../../../../../countries/?country=thailand">Thailand</a><a href="../../../../../countries/?country=srilanka">Sri Lanka</a><a href="../../../../../countries/?country=laos">Laos</a><a href="../../../../../countries/?country=india">India</a></nav><p class="footer-maps"><a href="https://maps.app.goo.gl/77Y5Mqe3ptirzjRb6" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> <b>7.3M</b> views on Google Maps →</a></p><p>© 2026 Tuk Or Walk · written on foot, for people traveling on foot</p><nav class="footer-legal" aria-label="Legal navigation"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/affiliate-disclosure">Affiliate Disclosure</a><a href="/terms">Terms</a><a href="/copyright">Copyright</a><a href="/image-rights">Image Rights</a><a href="/editorial-policy">Editorial Policy</a></nav></footer></div>
+<div class="subscribe-footer-wrap"><section class="subscribe" id="subscribe" aria-labelledby="subscribe-title"><div class="subscribe-inner"><h2 id="subscribe-title">Get new trips by email</h2><p>One email when a new trip goes live. No spam, no newsletters, no fluff.</p><p class="subscribe-trust"><span class="dot" aria-hidden="true"></span>Trusted by readers of <b>7.3M+</b> Google Maps views</p><form onsubmit="event.preventDefault(); const email = document.getElementById('sub-email').value; window.location.href = 'mailto:' + 'hello' + '@' + 'tukorwalk.com' + '?subject=' + encodeURIComponent('New trip notifications') + '&body=' + encodeURIComponent('Please notify me of new trips at: ' + email);"><div class="field full"><label for="sub-email">Email</label><input id="sub-email" name="Email" type="email" placeholder="your@email.com" required autocomplete="email" inputmode="email"></div><div class="submit-row"><button type="submit">Notify me</button></div></form><p class="privacy-note">We only use your email to send new-trip notifications.<br>No sharing, no marketing. See <a href="/privacy">Privacy</a>.</p></div></section><footer class="site-footer"><nav class="footer-nav" aria-label="Footer navigation"><a href="../../../../../countries/?country=thailand">Thailand</a><a href="../../../../../countries/?country=srilanka">Sri Lanka</a><a href="../../../../../countries/?country=laos">Laos</a><a href="../../../../../countries/?country=india">India</a></nav>
+    <!--BUILD:social--><nav class="footer-nav footer-social" aria-label="Social profiles"><a href="https://www.pinterest.com/tukorwalk/" target="_blank" rel="me noopener noreferrer">Pinterest</a><a href="https://www.reddit.com/user/tukorwalk/" target="_blank" rel="me noopener noreferrer">Reddit</a></nav><p class="footer-rate">Prices are in Thai baht (฿) with approximate US dollar amounts at about 35฿ ($1.00) = US$1 (rate checked December 2026).</p><!--/BUILD:social--><p class="footer-maps"><a href="https://maps.app.goo.gl/77Y5Mqe3ptirzjRb6" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> <b>7.3M</b> views on Google Maps →</a></p><p>© 2026 Tuk Or Walk · written on foot, for people traveling on foot</p><nav class="footer-legal" aria-label="Legal navigation"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/affiliate-disclosure">Affiliate Disclosure</a><a href="/terms">Terms</a><a href="/copyright">Copyright</a><a href="/image-rights">Image Rights</a><a href="/editorial-policy">Editorial Policy</a></nav></footer></div>
 
 <script>
 function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn();}
