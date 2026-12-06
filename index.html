@@ -2756,10 +2756,16 @@ h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
     if (!sticky) return;
     const links = sticky.querySelectorAll('.sn-links a');
 
-    let heroBottom = 0;
-    function computeHeroBottom(){ if (hero) heroBottom = hero.offsetTop + hero.offsetHeight - 40; }
-    computeHeroBottom();
-    window.addEventListener('resize', computeHeroBottom);
+      let heroBottom = 0;
+  function computeHeroBottom(){
+    if (!hero) return;
+    requestAnimationFrame(function(){
+      heroBottom = hero.offsetTop + hero.offsetHeight - 40;
+    });
+  }
+  computeHeroBottom();
+  window.addEventListener('resize', computeHeroBottom, { passive: true });
+
 
     const SPY_OFFSET = 90;
     let ticking = false;
@@ -3195,18 +3201,30 @@ h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
       return card.getBoundingClientRect().width + gap;
     }
 
-    function updateUI(){
-      const max = track.scrollWidth - track.clientWidth;
-      const x = track.scrollLeft;
-      const visibleRatio = track.clientWidth / track.scrollWidth;
-      const barWidth = Math.max(8, visibleRatio * 100);
-      const barMaxMove = 100 - barWidth;
-      const moveRatio = max > 0 ? (x / max) : 0;
+      let cachedSW = 0, cachedCW = 0;
+  function measureTrack(){
+    cachedSW = track.scrollWidth;
+    cachedCW = track.clientWidth;
+  }
+  measureTrack();
+  window.addEventListener('resize', measureTrack, { passive: true });
+
+  function updateUI(){
+    if (!cachedSW) measureTrack();
+    const max = cachedSW - cachedCW;
+    const x = track.scrollLeft;
+    const visibleRatio = cachedSW > 0 ? (cachedCW / cachedSW) : 1;
+    const barWidth = Math.max(8, visibleRatio * 100);
+    const barMaxMove = 100 - barWidth;
+    const moveRatio = max > 0 ? (x / max) : 0;
+    requestAnimationFrame(function(){
       bar.style.width = barWidth + '%';
       bar.style.transform = `translateX(${(moveRatio * barMaxMove / barWidth) * 100}%)`;
       btnPrev.disabled = x <= 1;
       btnNext.disabled = x >= max - 1;
-    }
+    });
+  }
+
 
     function scrollByCard(dir){ track.scrollBy({ left: dir * getStep(), behavior: 'smooth' }); }
     btnPrev.addEventListener('click', () => scrollByCard(-1));
