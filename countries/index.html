@@ -1109,6 +1109,18 @@ h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
 .eyebrow,.trip-meta>div,.lang-label{color:#7d5f20!important}
 .trip-meta>div strong{color:inherit}
 #stickyNav .sn-brand em{color:#f1cc93}
+/* BUILD-DEC7: tables never clip on phones */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl table{width:100%}
+.tbl td,.tbl th{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){.tbl table{min-width:0!important}.tbl td,.tbl th{padding:.55rem .6rem;font-size:.82rem}.tbl td:first-child{white-space:nowrap}}
+.hero-cta{color:#fff!important}
+
+/* BUILD-DEC9: glance boxes on phones, compact single photos */
+@media(max-width:700px){.info-box li{flex-direction:column!important;gap:.05rem!important;padding:.55rem 0!important}.info-box li span:first-child{flex:0 0 auto!important;padding-top:0!important}.info-box{padding:1.1rem 1.1rem!important;margin:1.5rem 0!important}}
+.article>figure:not(.feature){max-width:380px;margin:1.6rem 0}
+.article>figure:not(.feature) img{aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line,#d8c9a8)}
+.article>figure:not(.feature) figcaption{font-size:.62rem}
 
 </style>
 </head>
@@ -1387,7 +1399,7 @@ h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
         Trusted by readers of <b>7.3M+</b> Google Maps views
       </p>
 
-      <form onsubmit="event.preventDefault(); const email = document.getElementById('sub-email').value; window.location.href = 'mailto:' + 'hello' + '@' + 'tukorwalk.com' + '?subject=' + encodeURIComponent('New trip notifications') + '&body=' + encodeURIComponent('Please notify me of new trips at: ' + email);">
+      <form onsubmit="event.preventDefault(); try{window.zaraz&&zaraz.track('subscribe_click')}catch(e){} const email = document.getElementById('sub-email').value; window.location.href = 'mailto:' + 'hello' + '@' + 'tukorwalk.com' + '?subject=' + encodeURIComponent('New trip notifications') + '&body=' + encodeURIComponent('Please notify me of new trips at: ' + email);">
         <div class="field full">
           <label for="sub-email">Email</label>
           <input id="sub-email" name="Email" type="email" placeholder="your@email.com" required autocomplete="email" inputmode="email">
@@ -1414,7 +1426,7 @@ h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
       <a href="./?country=laos">Laos</a>
       <a href="./?country=india">India</a>
     </nav>
-    <!--BUILD:social--><nav class="footer-nav footer-social" aria-label="Social profiles"><a href="https://www.pinterest.com/tukorwalk/" target="_blank" rel="me noopener noreferrer">Pinterest</a><a href="https://www.reddit.com/user/tukorwalk/" target="_blank" rel="me noopener noreferrer">Reddit</a></nav><p class="footer-rate">Prices are in Thai baht (฿) with approximate US dollar amounts at about 35฿ ($1.00) = US$1 (rate checked December 2026).</p><!--/BUILD:social-->
+    <!--BUILD:social--><nav class="footer-nav footer-social" aria-label="Social profiles"><a href="https://www.pinterest.com/tukorwalk/" target="_blank" rel="me noopener noreferrer">Pinterest</a><a href="https://www.reddit.com/user/tukorwalk/" target="_blank" rel="me noopener noreferrer">Reddit</a></nav><p class="footer-rate">Tuk Or Walk: free solo budget travel guides with real costs, walking routes and honest notes. Prices are in Thai baht (฿) with approximate US dollar amounts at about 35฿ ($1.00) = US$1 (rate checked December 2026).</p><!--/BUILD:social-->
 
     <p class="footer-maps">
       <a href="https://maps.app.goo.gl/77Y5Mqe3ptirzjRb6" target="_blank" rel="noopener">
