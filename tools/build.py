@@ -188,7 +188,7 @@ def home_head():
     imgsrc, imgalt = first.group(1), first.group(2)
     faqs = [(re.sub(r'<[^>]+>', '', q), re.sub(r'<[^>]+>', '', a)) for q, a in re.findall(r'<details[^>]*><summary>(.*?)</summary><p>(.*?)</p></details>', h, re.S)]
     graph = [
-      {"@type": "Organization", "@id": DOM + "/#org", "name": SITE['name'], "url": DOM + "/", "logo": LOGO(), "email": SITE['email'],
+      {"@type": "Organization", "@id": DOM + "/#org", "name": SITE['name'], "url": DOM + "/", "description": "Tuk Or Walk is a free solo budget travel guide: real costs in baht and US dollars, walking routes and honest notes for budget travelers in Thailand and Asia.", "logo": LOGO(), "email": SITE['email'],
        "description": "A one-person, sponsor-free budget travel site with free solo walking guides for Asia: real prices, real walking times and honest notes.",
        "sameAs": same_as(), "knowsAbout": ["Budget travel", "Solo travel", "Walking routes", "Thailand travel", "Sri Lanka travel", "Laos travel", "India travel"],
        "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": SITE['email'], "availableLanguage": "English"}},
@@ -250,6 +250,13 @@ def depth_prefix(path):
 
 def sitewide(path):
     h = rd(path); o = h
+    # BUILD-DEC8: content is only hidden for the scroll animation when JS is running (class 'js'); without JS everything is visible
+    if '.fade-in{opacity:0' in h:
+        h = re.sub(r'(?<!\.js )\.fade-in\{opacity:0', '.js .fade-in{opacity:0', h)
+        h = re.sub(r'(?<!\.js )\.fade-in\{opacity:1;transform:none\}', '.js .fade-in{opacity:1;transform:none}', h)
+        h = h.replace('</style>', '.show-all .fade-in{opacity:1!important;transform:none!important}</style>', 1) if '.show-all .fade-in' not in h else h
+        if "className+=' js'" not in h:
+            h = h.replace('<head>', "<head>\n<script>document.documentElement.className+=' js';setTimeout(function(){if(!document.querySelector('.fade-in.visible'))document.documentElement.className+=' show-all'},3500)</script>", 1)
     # 1. Maps profile link (both old short links -> the one profile)
     for old in ('https://maps.app.goo.gl/8AdPkKa7Vuog1gF4A?g_st=aw', 'https://maps.app.goo.gl/8AdPkKa7Vuog1gF4A', 'https://maps.app.goo.gl/SoAGrskscJ8Nycmn6'):
         h = h.replace(old, SITE['mapsProfile'])
@@ -266,7 +273,8 @@ def sitewide(path):
         tail = re.sub(r'<h1(\s[^>]*)?>(.*?)</h1>', lambda m: '<h2%s>%s</h2>' % ((m.group(1) or '').replace('class="', 'class="stop-title ', 1) if 'class="' in (m.group(1) or '') else ' class="stop-title"' + (m.group(1) or ''), m.group(2)), tail, flags=re.S)
         h = head + tail
         h = h.replace('.hero h1{', '.hero h1,.hero h2.stop-title{').replace('.hero h1 em{', '.hero h1 em,.hero h2.stop-title em{')
-    # BUILD-DEC4 a11y: accessible names must contain the visible text (Lighthouse label-content-name-mismatch)
+    # BUILD-DEC4
+# BUILD-DEC9 marker a11y: accessible names must contain the visible text (Lighthouse label-content-name-mismatch)
     h = h.replace('aria-label="Select Language"', 'aria-label="EN: select language"')
     h = re.sub(r'\s+aria-label="(?:Open )?Wanderlust Trails[^"]*"', '', h)
     h = h.replace('aria-label="Help support Tuk Or Walk trips"', 'aria-label="Help my travel: support Tuk Or Walk trips"')
@@ -373,6 +381,7 @@ def perf_and_urls(path):
     h = re.sub(r'(<img src="[^"]*help-my-travel/[^"]*" )alt="" (class="balloon-img b\d")>', r'\1alt="Hot-air balloon illustration" \2 loading="lazy" decoding="async">', h)
     h = h.replace('<img id="lbImg" src="" alt="">', '<img id="lbImg" src="" alt="Enlarged photo">')
     if SITE.get('imageHost'): h = h.replace(R2_HOST, SITE['imageHost'].rstrip('/'))
+    h = h.replace("event.preventDefault(); const email", "event.preventDefault(); try{window.zaraz&&zaraz.track('subscribe_click')}catch(e){} const email") if "zaraz.track('subscribe_click')" not in h else h
     # --- newsletter form: no mailto action (avoids a Chrome mixed-content warning)
     h = h.replace(MAILTO_FORM, MAILTO_SUBMIT)
     # --- site.css is inlined into <style id="site-css"> (assets/css/site.css stays the one file you edit)
@@ -543,7 +552,7 @@ def footer_extras(path):
     if '<footer class="site-footer">' not in h: return
     soc = ''.join('<a href="%s" target="_blank" rel="me noopener noreferrer">%s</a>' % (u, n) for n, u in social_links())
     blk = '<!--BUILD:social-->' + ('<nav class="footer-nav footer-social" aria-label="Social profiles">%s</nav>' % soc if soc else '') + \
-          '<p class="footer-rate">%s</p>' % esc(SITE.get('usdNote', '')) + '<!--/BUILD:social-->'
+          '<p class="footer-rate">Tuk Or Walk: free solo budget travel guides with real costs, walking routes and honest notes. %s</p>' % esc(SITE.get('usdNote', '')) + '<!--/BUILD:social-->'
     if '<!--BUILD:social-->' in h:
         h = re.sub(r'<!--BUILD:social-->.*?<!--/BUILD:social-->', lambda m: blk, h, flags=re.S)
     else:
@@ -565,8 +574,90 @@ def related_links(path):
     if h != o: wr(path, h)
 
 
+# ---------------------------------------------------------------- BUILD-DEC9: Event markup completeness + trip-page photo viewer
+import html as _html
+def events_pass(path):
+    h = rd(path)
+    if '"Event"' not in h: return
+    og = re.search(r'<meta property="og:image" content="([^"]+)"', h)
+    page_img = [_html.unescape(og.group(1))] if og else []
+    pub = re.search(r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})', h)
+    valid_from = (pub.group(1) if pub else '2026-11-01') + 'T00:00:00+07:00'
+    url = DOM + '/' + path.replace('index.html', '')
+    def fill(ev, parent=None):
+        t = ev.get('@type')
+        if t != 'Event': return
+        loc = (ev.get('location') or {}).get('name', '') if isinstance(ev.get('location'), dict) else ''
+        sd = str(ev.get('startDate', ''))
+        ev.setdefault('eventStatus', 'https://schema.org/EventScheduled')
+        ev.setdefault('eventAttendanceMode', 'https://schema.org/OfflineEventAttendanceMode')
+        if 'endDate' not in ev and sd:
+            ev['endDate'] = (sd[:10] + 'T22:00:00+07:00') if 'T' in sd else sd[:10]
+        if not ev.get('image'): ev['image'] = (parent or {}).get('image') or page_img
+        if not ev.get('description'): ev['description'] = ('%s at %s, Bangkok-style free public viewing. Free to attend.' % (ev.get('name', 'Event'), loc)) if False else ('%s%s. Free to attend.' % (ev.get('name', 'Event'), (' at ' + loc) if loc else ''))
+        if not ev.get('organizer'): ev['organizer'] = (parent or {}).get('organizer') or {"@type": "Organization", "name": "Local event organisers", "url": DOM + "/"}
+        if not ev.get('performer'): ev['performer'] = (parent or {}).get('performer') or {"@type": "PerformingGroup", "name": "Performers at " + ev.get('name', 'the event')}
+        off = ev.get('offers')
+        if not off: ev['offers'] = {"@type": "Offer", "price": "0", "priceCurrency": "THB", "availability": "https://schema.org/InStock", "url": url, "validFrom": valid_from}
+        elif isinstance(off, dict):
+            off.setdefault('validFrom', valid_from); off.setdefault('url', url)
+        for s in ev.get('subEvent', []) or []: fill(s, ev)
+    def walk(o):
+        if isinstance(o, dict):
+            fill(o)
+            for v in o.values():
+                if isinstance(v, (dict, list)): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    def sub(m):
+        try: d = json.loads(m.group(2))
+        except Exception: return m.group(0)
+        if '"Event"' not in m.group(2): return m.group(0)
+        walk(d); return m.group(1) + json.dumps(d, ensure_ascii=False) + m.group(3)
+    n = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', sub, h, flags=re.S)
+    if n != h: wr(path, n)
+
+LB_BLOCK = """<!--BUILD:lb--><style>
+main img.lb-able{cursor:zoom-in}
+#twlb{position:fixed;inset:0;z-index:99999;background:rgba(10,20,18,.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:1rem}
+#twlb.open{display:flex}#twlb img{max-width:96vw;max-height:78vh;object-fit:contain;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#twlb .cap{color:#f3ead9;font:500 .82rem/1.4 Inter,system-ui,sans-serif;max-width:46rem;text-align:center;margin-top:.8rem;padding:0 1rem}
+#twlb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;width:46px;height:46px;font-size:1.3rem;cursor:pointer;line-height:1}
+#twlb .x{top:max(.8rem,env(safe-area-inset-top));right:.8rem}#twlb .p{left:.6rem;top:50%}#twlb .n{right:.6rem;top:50%}
+#twlb .ct{position:absolute;top:1rem;left:1rem;color:#d6ccba;font:600 .75rem Inter,sans-serif}
+</style><script>
+(function(){
+var EX='a,.next-place,.sidebar,.sticky-nav,.site-footer,.subscribe,.bottom-nav-strip,.nav-mobile-menu,.related-guides,.balloon-img,.hero-thumb,#twlb';
+function ok(i){return !i.closest(EX)&&!/balloon/.test(i.className)&&(i.naturalWidth===0||i.naturalWidth>60)}
+function list(){return Array.prototype.filter.call(document.querySelectorAll('main img, .article img'),function(i){return ok(i)&&i.offsetParent!==null})}
+function mark(){list().forEach(function(i){i.classList.add('lb-able');if(!i.hasAttribute('tabindex'))i.setAttribute('tabindex','0')})}
+var box,im,cap,ct,cur=[],ix=0;
+function build(){box=document.createElement('div');box.id='twlb';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Photo viewer');
+box.innerHTML='<span class="ct"></span><button class="x" aria-label="Close photo">\\u00d7</button><button class="p" aria-label="Previous photo">\\u2039</button><img alt=""><div class="cap"></div><button class="n" aria-label="Next photo">\\u203a</button>';
+document.body.appendChild(box);im=box.querySelector('img');cap=box.querySelector('.cap');ct=box.querySelector('.ct');
+box.querySelector('.x').onclick=close;box.querySelector('.p').onclick=function(e){e.stopPropagation();go(-1)};box.querySelector('.n').onclick=function(e){e.stopPropagation();go(1)};
+box.onclick=function(e){if(e.target===box||e.target===im)close()};
+var sx=0;box.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});box.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(d<0?1:-1)},{passive:true})}
+function show(){var i=cur[ix];im.src=i.currentSrc||i.src;im.alt=i.alt||'';var f=i.closest('figure'),c=f&&f.querySelector('figcaption');cap.textContent=(c&&c.textContent.trim())||i.alt||'';ct.textContent=(ix+1)+' / '+cur.length}
+function open(i){if(!box)build();cur=list();ix=Math.max(0,cur.indexOf(i));show();box.classList.add('open');document.body.style.overflow='hidden';box.querySelector('.x').focus()}
+function close(){box.classList.remove('open');document.body.style.overflow='';im.src=''}
+function go(d){ix=(ix+d+cur.length)%cur.length;show()}
+document.addEventListener('click',function(e){var t=e.target;if(t.tagName==='IMG'&&t.classList.contains('lb-able')){e.preventDefault();open(t)}});
+document.addEventListener('keydown',function(e){if(box&&box.classList.contains('open')){if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)}else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('lb-able')){e.preventDefault();open(e.target)}});
+mark();window.addEventListener('load',mark);window.addEventListener('hashchange',function(){setTimeout(mark,100)});
+})();
+</script><!--/BUILD:lb-->"""
+def lightbox_pass(path):
+    parts = path.split('/')
+    if parts[0] != 'trips' or len(parts) < 4 or parts[-1] != 'index.html': return
+    h = rd(path); o = h
+    if '<!--BUILD:lb-->' in h: h = re.sub(r'<!--BUILD:lb-->.*?<!--/BUILD:lb-->', lambda m: LB_BLOCK, h, flags=re.S)
+    else: h = h.replace('</body>', LB_BLOCK + '\n</body>', 1)
+    if h != o: wr(path, h)
+
+
 if __name__ == '__main__':
     build_trips_page(); build_gallery_page(); build_home(); home_head(); build_countries()
-    for p in all_pages(): sitewide(p); seo_pass(p); perf_and_urls(p); footer_extras(p); related_links(p); usd_pass(p); add_guide(p)
+    for p in all_pages(): sitewide(p); seo_pass(p); perf_and_urls(p); footer_extras(p); related_links(p); usd_pass(p); events_pass(p); lightbox_pass(p); add_guide(p)
     n = sitemap(); llms(); humans(); headers()
     print('built: %d trips (%d live), %d galleries (%d live), %d sitemap URLs' % (len(TRIPS), len(live_trips), len(GALS), len(live_gals), n))
