@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.className+=' js';setTimeout(function(){if(!document.querySelector('.fade-in.visible'))document.documentElement.className+=' show-all'},3500)</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Ayutthaya Light and Sound Show Photo Gallery · Tuk Or Walk</title>
@@ -44,7 +45,7 @@ a:hover{color:var(--vermilion)}
 button,input{font:inherit}button{cursor:pointer}
 img{display:block;max-width:100%}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--jade);letter-spacing:-.01em}
-.fade-in{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;will-change:opacity,transform}
+.js .fade-in{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease;will-change:opacity,transform}
 .fade-in.visible{opacity:1;transform:translateY(0)}
 .hero .fade-in:nth-child(1){transition-delay:0s}.hero .fade-in:nth-child(2){transition-delay:.15s}.hero .fade-in:nth-child(3){transition-delay:.3s}
 .sticky-nav{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;align-items:center;gap:2rem;padding:1rem clamp(1.5rem,5vw,3rem);padding-top:max(1rem,env(safe-area-inset-top));background:rgba(31,61,58,.85);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(143,188,143,.22);box-shadow:0 8px 32px rgba(0,0,0,.18);transition:padding .3s ease}
@@ -207,8 +208,8 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--jade);letter-sp
 @media(max-width:640px){.layout{padding-top:4.75rem}.next-place-inner{grid-template-columns:1fr}.next-place-thumb{height:150px}.sidebar-list{grid-template-columns:1fr}.trip-nav-row,.bottom-nav-strip{flex-direction:row;align-items:center;justify-content:space-between}.trip-nav-row a{font-size:.55rem;letter-spacing:.1em}.bottom-nav-strip a{font-size:.6rem;letter-spacing:.12em}.bottom-nav-strip{padding:1.1rem 0;margin-top:2.5rem}.subscribe{padding:1rem 1.2rem 1.8rem}.subscribe h2{font-size:1.25rem}.subscribe form{grid-template-columns:1fr}.subscribe .field.full{grid-column:1/-1}.subscribe .submit-row{grid-column:1/-1;margin-top:.15rem}.subscribe button{width:100%}}
 @media(max-width:560px){.sticky-nav{padding:.7rem 1rem;padding-top:max(.7rem,env(safe-area-inset-top))}.sticky-nav .sn-brand{font-size:1rem}.sticky-nav.compact{padding:.55rem 1rem;padding-top:max(.55rem,env(safe-area-inset-top))}.layout{width:calc(100% - 1.2rem);padding-top:4.5rem}.bottom-nav-strip{width:calc(100% - 1.2rem)}.trip-meta div{padding:0 .7rem;font-size:.53rem}.trip-meta div strong{font-size:.85rem}.trip-nav-row a,.bottom-nav-strip a{font-size:.5rem;letter-spacing:.08em}.site-footer{padding:1.4rem 1.2rem 1.5rem;padding-bottom:max(1.5rem,env(safe-area-inset-bottom))}.site-footer .footer-legal{margin-top:.8rem;padding-top:.8rem;gap:.35rem 1rem}.info-box li{flex-direction:column;gap:.1rem}}
 @media(max-height:500px) and (orientation:landscape){.sticky-nav{padding:.5rem 1rem;padding-top:max(.5rem,env(safe-area-inset-top))}.layout{padding-top:3.5rem}}
-@media print{.sticky-nav,.nav-mobile-menu,.subscribe,.site-footer,.trip-nav-row,.bottom-nav-strip,.next-place,.sidebar,.lightbox{display:none}body{background:#fff}.fade-in{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.fade-in{opacity:1;transform:none}.place-grid a:hover img,.cover-card:hover img{transform:none}}
+@media print{.sticky-nav,.nav-mobile-menu,.subscribe,.site-footer,.trip-nav-row,.bottom-nav-strip,.next-place,.sidebar,.lightbox{display:none}body{background:#fff}.js .fade-in{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.js .fade-in{opacity:1;transform:none}.place-grid a:hover img,.cover-card:hover img{transform:none}}
 .trip-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem}.trip-badges span{font-family:var(--sans);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--jade);border:1px solid var(--gold);background:#fffdf6;padding:.45rem .85rem;border-radius:999px}
 .view[hidden]{display:none!important}
 
@@ -229,7 +230,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;color:var(--jade);letter-sp
 
 .sec-count{font-family:var(--sans);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:-.4rem 0 1rem}
 .gsec h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.3rem,3vw,1.7rem);color:var(--jade);margin:2.4rem 0 .4rem;letter-spacing:-.015em}
-</style>
+.show-all .fade-in{opacity:1!important;transform:none!important}</style>
     <link rel="manifest" href="/manifest.webmanifest">
 <style id="site-css">
 /* Language selector styles for pages that did not carry them + hide Google's translate banner */
@@ -300,6 +301,18 @@ h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
 .eyebrow,.trip-meta>div,.lang-label{color:#7d5f20!important}
 .trip-meta>div strong{color:inherit}
 #stickyNav .sn-brand em{color:#f1cc93}
+/* BUILD-DEC7: tables never clip on phones */
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl table{width:100%}
+.tbl td,.tbl th{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){.tbl table{min-width:0!important}.tbl td,.tbl th{padding:.55rem .6rem;font-size:.82rem}.tbl td:first-child{white-space:nowrap}}
+.hero-cta{color:#fff!important}
+
+/* BUILD-DEC9: glance boxes on phones, compact single photos */
+@media(max-width:700px){.info-box li{flex-direction:column!important;gap:.05rem!important;padding:.55rem 0!important}.info-box li span:first-child{flex:0 0 auto!important;padding-top:0!important}.info-box{padding:1.1rem 1.1rem!important;margin:1.5rem 0!important}}
+.article>figure:not(.feature){max-width:380px;margin:1.6rem 0}
+.article>figure:not(.feature) img{aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line,#d8c9a8)}
+.article>figure:not(.feature) figcaption{font-size:.62rem}
 
 </style>
 </head>
@@ -334,8 +347,8 @@ h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
   <div class="lb-cap" id="lbCap"></div>
 </div>
 <div class="bottom-languages notranslate" translate="no"><span class="lang-label">Language</span><a href="#lang-en" class="active">English</a><a href="#lang-zh-CN">中文</a><a href="#lang-hi">हिन्दी</a><a href="#lang-es">Español</a><a href="#lang-fr">Français</a><a href="#lang-ar">العربية</a><a href="#lang-pt">Português</a><a href="#lang-ru">Русский</a><a href="#lang-de">Deutsch</a><a href="#lang-ja">日本語</a><a href="#lang-tr">Türkçe</a><a href="#lang-ko">한국어</a><a href="#lang-ta">தமிழ்</a><a href="#lang-it">Italiano</a><a href="#lang-pl">Polski</a><a href="#lang-nl">Nederlands</a><a href="#lang-si">සිංහල</a><a href="#lang-sv">Svenska</a><a href="#lang-cs">Čeština</a><a href="#lang-da">Dansk</a><a href="#lang-et">Eesti</a></div>
-<div class="subscribe-footer-wrap"><section class="subscribe" id="subscribe" aria-labelledby="subscribe-title"><div class="subscribe-inner"><h2 id="subscribe-title">Get new trips by email</h2><p>One email when a new trip goes live. No spam, no newsletters, no fluff.</p><p class="subscribe-trust"><span class="dot" aria-hidden="true"></span>Trusted by readers of <b>7.3M+</b> Google Maps views</p><form onsubmit="event.preventDefault(); const email = document.getElementById('sub-email').value; window.location.href = 'mailto:' + 'hello' + '@' + 'tukorwalk.com' + '?subject=' + encodeURIComponent('New trip notifications') + '&body=' + encodeURIComponent('Please notify me of new trips at: ' + email);"><div class="field full"><label for="sub-email">Email</label><input id="sub-email" name="Email" type="email" placeholder="your@email.com" required autocomplete="email" inputmode="email"></div><div class="submit-row"><button type="submit">Notify me</button></div></form><p class="privacy-note">We only use your email to send new-trip notifications.<br>No sharing, no marketing. See <a href="/privacy">Privacy</a>.</p></div></section><footer class="site-footer"><nav class="footer-nav" aria-label="Footer navigation"><a href="../../../../countries/?country=thailand">Thailand</a><a href="../../../../countries/?country=srilanka">Sri Lanka</a><a href="../../../../countries/?country=laos">Laos</a><a href="../../../../countries/?country=india">India</a></nav>
-    <!--BUILD:social--><nav class="footer-nav footer-social" aria-label="Social profiles"><a href="https://www.pinterest.com/tukorwalk/" target="_blank" rel="me noopener noreferrer">Pinterest</a><a href="https://www.reddit.com/user/tukorwalk/" target="_blank" rel="me noopener noreferrer">Reddit</a></nav><p class="footer-rate">Prices are in Thai baht (฿) with approximate US dollar amounts at about 35฿ ($1.00) = US$1 (rate checked December 2026).</p><!--/BUILD:social--><p class="footer-maps"><a href="https://maps.app.goo.gl/77Y5Mqe3ptirzjRb6" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> <b>7.3M</b> views on Google Maps →</a></p><p>© 2026 Tuk Or Walk · written on foot, for people traveling on foot</p><nav class="footer-legal" aria-label="Legal navigation"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/affiliate-disclosure">Affiliate Disclosure</a><a href="/terms">Terms</a><a href="/copyright">Copyright</a><a href="/image-rights">Image Rights</a><a href="/editorial-policy">Editorial Policy</a></nav></footer></div>
+<div class="subscribe-footer-wrap"><section class="subscribe" id="subscribe" aria-labelledby="subscribe-title"><div class="subscribe-inner"><h2 id="subscribe-title">Get new trips by email</h2><p>One email when a new trip goes live. No spam, no newsletters, no fluff.</p><p class="subscribe-trust"><span class="dot" aria-hidden="true"></span>Trusted by readers of <b>7.3M+</b> Google Maps views</p><form onsubmit="event.preventDefault(); try{window.zaraz&&zaraz.track('subscribe_click')}catch(e){} const email = document.getElementById('sub-email').value; window.location.href = 'mailto:' + 'hello' + '@' + 'tukorwalk.com' + '?subject=' + encodeURIComponent('New trip notifications') + '&body=' + encodeURIComponent('Please notify me of new trips at: ' + email);"><div class="field full"><label for="sub-email">Email</label><input id="sub-email" name="Email" type="email" placeholder="your@email.com" required autocomplete="email" inputmode="email"></div><div class="submit-row"><button type="submit">Notify me</button></div></form><p class="privacy-note">We only use your email to send new-trip notifications.<br>No sharing, no marketing. See <a href="/privacy">Privacy</a>.</p></div></section><footer class="site-footer"><nav class="footer-nav" aria-label="Footer navigation"><a href="../../../../countries/?country=thailand">Thailand</a><a href="../../../../countries/?country=srilanka">Sri Lanka</a><a href="../../../../countries/?country=laos">Laos</a><a href="../../../../countries/?country=india">India</a></nav>
+    <!--BUILD:social--><nav class="footer-nav footer-social" aria-label="Social profiles"><a href="https://www.pinterest.com/tukorwalk/" target="_blank" rel="me noopener noreferrer">Pinterest</a><a href="https://www.reddit.com/user/tukorwalk/" target="_blank" rel="me noopener noreferrer">Reddit</a></nav><p class="footer-rate">Tuk Or Walk: free solo budget travel guides with real costs, walking routes and honest notes. Prices are in Thai baht (฿) with approximate US dollar amounts at about 35฿ ($1.00) = US$1 (rate checked December 2026).</p><!--/BUILD:social--><p class="footer-maps"><a href="https://maps.app.goo.gl/77Y5Mqe3ptirzjRb6" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> <b>7.3M</b> views on Google Maps →</a></p><p>© 2026 Tuk Or Walk · written on foot, for people traveling on foot</p><nav class="footer-legal" aria-label="Legal navigation"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/affiliate-disclosure">Affiliate Disclosure</a><a href="/terms">Terms</a><a href="/copyright">Copyright</a><a href="/image-rights">Image Rights</a><a href="/editorial-policy">Editorial Policy</a></nav></footer></div>
 
 <script>
 
