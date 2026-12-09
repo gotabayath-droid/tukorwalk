@@ -30,7 +30,7 @@
   "cityLabel": "Bangkok",
   "date": "2026-11-14",
   "url": "gallery/thailand/bangkok/vijit-chao-phraya-2026/",
-  "label": "Vijit Chao Phraya 2026",
+  "label": "Wat Arun drone show 2026 photos",
   "photos": 50,
   "desc": "The Wat Arun drone show, laser shows and fireworks over the Chao Phraya River in Bangkok: 50 original photos, free to view.",
   "image": "https://pub-073bb9ec0405497288c023970f27deee.r2.dev/thailand/bangkok/vijit-chao-phraya-2026/drone-show/vijit-chao-phraya-2026-fireworks-burst-finale.webp",
@@ -105,23 +105,25 @@
   ]
  },
  {
-  "id": "galle",
-  "status": "soon",
+  "id": "mahamodara-beach-galle",
+  "status": "live",
   "country": "srilanka",
   "flag": "🇱🇰",
   "city": "galle",
   "cityLabel": "Galle",
-  "date": "2026-12-31",
-  "url": "",
-  "label": "Galle coast & Dadalla Beach",
-  "desc": "Soft sand, fishing boats and golden-hour light on Dadalla Beach and the quiet coastal roads near Galle Fort.",
-  "image": "https://pub-073bb9ec0405497288c023970f27deee.r2.dev/Sri%20Lanka/Galle/dadalla_beach.webp",
-  "alt": "Dadalla Beach north of Galle Fort, Sri Lanka",
+  "date": "2026-12-09",
+  "url": "gallery/sri-lanka/galle/mahamodara-beach-galle/",
+  "label": "Mahamodara Beach photos",
+  "desc": "A quiet beach near Galle: rocky shoreline sunset, calm turquoise water, palm trees and baby sea turtles. 9 original photos, free to view.",
+  "image": "https://pub-073bb9ec0405497288c023970f27deee.r2.dev/Sri%20Lanka/Galle/rocky-shoreline-sunset-mahamodara-beach-galle.webp",
+  "alt": "Rocky shoreline sunset at Mahamodara Beach, Galle, Sri Lanka",
   "stats": [
-   "<strong>Galle</strong>",
-   "Dadalla Beach",
-   "<strong>Coming</strong> soon"
-  ]
+   "<strong>9</strong> photos",
+   "<strong>Free</strong> beach",
+   "<strong>Galle</strong>"
+  ],
+  "photos": 9,
+  "trip": "trips/sri-lanka/galle/mahamodara-beach-galle/"
  },
  {
   "id": "bihar",
