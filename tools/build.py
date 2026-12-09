@@ -547,12 +547,34 @@ def usd_pass(path):
     nb = ''.join(p if k % 2 else usd_text(p) for k, p in enumerate(_TOK.split(body)))
     if nb != body: wr(path, h[:i] + nb)
 
+def stack_tables(path):
+    h = rd(path); o = h
+    def tb(m):
+        t = m.group(0)
+        if 'class="stack' in t or 'data-label=' in t: return t
+        rows = re.findall(r'<tr\b[^>]*>.*?</tr>', t, flags=re.S)
+        if not rows or '<th' not in rows[0]: return t
+        heads = [re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<th\b[^>]*>(.*?)</th>', rows[0], flags=re.S)]
+        if len(heads) < 3 or 'colspan' in t: return t
+        def rowfix(r):
+            n = [0]
+            def td(mm):
+                i = n[0]; n[0] += 1
+                return '<td data-label="%s"%s>' % (esc(heads[i]) if i < len(heads) else '', mm.group(1)) if i < len(heads) else mm.group(0)
+            return re.sub(r'<td\b([^>]*)>', td, r)
+        out = t
+        for r in rows[1:]: out = out.replace(r, rowfix(r), 1)
+        out = out.replace(rows[0], rows[0].replace('<tr', '<tr class="stack-h"', 1), 1) if 'class=' not in rows[0].split('>')[0] else out
+        return out.replace('<table', '<table class="stack"', 1) if re.match(r'<table\s*>', out) else re.sub(r'<table\b', '<table class="stack"', out, 1) if 'class=' not in out.split('>')[0] else out.replace('class="', 'class="stack ', 1)
+    h = re.sub(r'<table\b.*?</table>', tb, h, flags=re.S)
+    if h != o: wr(path, h)
+
 def footer_extras(path):
     h = rd(path); o = h
     if '<footer class="site-footer">' not in h: return
     soc = ''.join('<a href="%s" target="_blank" rel="me noopener noreferrer">%s</a>' % (u, n) for n, u in social_links())
     blk = '<!--BUILD:social-->' + ('<nav class="footer-nav footer-social" aria-label="Social profiles">%s</nav>' % soc if soc else '') + \
-          '<p class="footer-rate">Tuk Or Walk: free solo budget travel guides with real costs, walking routes and honest notes. %s</p>' % esc(SITE.get('usdNote', '')) + '<!--/BUILD:social-->'
+          '<p class="footer-rate">Tuk Or Walk: free solo budget travel guides with real costs, walking routes and honest notes. %s</p>' % esc(SITE.get('usdNoteLKR', '') if ('sri-lanka' in path) else SITE.get('usdNote', '')) + '<!--/BUILD:social-->'
     if '<!--BUILD:social-->' in h:
         h = re.sub(r'<!--BUILD:social-->.*?<!--/BUILD:social-->', lambda m: blk, h, flags=re.S)
     else:
@@ -658,6 +680,6 @@ def lightbox_pass(path):
 
 if __name__ == '__main__':
     build_trips_page(); build_gallery_page(); build_home(); home_head(); build_countries()
-    for p in all_pages(): sitewide(p); seo_pass(p); perf_and_urls(p); footer_extras(p); related_links(p); usd_pass(p); events_pass(p); lightbox_pass(p); add_guide(p)
+    for p in all_pages(): sitewide(p); seo_pass(p); perf_and_urls(p); footer_extras(p); stack_tables(p); related_links(p); usd_pass(p); events_pass(p); lightbox_pass(p); add_guide(p)
     n = sitemap(); llms(); humans(); headers()
     print('built: %d trips (%d live), %d galleries (%d live), %d sitemap URLs' % (len(TRIPS), len(live_trips), len(GALS), len(live_gals), n))
