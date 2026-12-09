@@ -1113,7 +1113,18 @@ h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
 .tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tbl table{width:100%}
 .tbl td,.tbl th{white-space:normal;overflow-wrap:anywhere}
-@media(max-width:600px){.tbl table{min-width:0!important}.tbl td,.tbl th{padding:.55rem .6rem;font-size:.82rem}.tbl td:first-child{white-space:nowrap}}
+@media(max-width:600px){.tbl table:not(.stack){min-width:0!important}.tbl table:not(.stack) td,.tbl table:not(.stack) th{padding:.55rem .6rem;font-size:.82rem}.tbl table:not(.stack) td:first-child{white-space:nowrap}}
+/* BUILD-DEC10: tables with 3+ columns become stacked cards on phones */
+@media(max-width:700px){
+.tbl table.stack,.tbl table.stack tbody{display:block;width:100%;min-width:0!important}
+.tbl table.stack tr.stack-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tbl table.stack tr{display:block;margin:0 0 .8rem;padding:.2rem .85rem;border:1px solid rgba(0,0,0,.12);border-radius:10px;background:rgba(255,255,255,.55)}
+.tbl table.stack td{display:flex;gap:.8rem;justify-content:space-between;align-items:baseline;text-align:right;padding:.45rem 0!important;border:0!important;border-bottom:1px dashed rgba(0,0,0,.12)!important;font-size:.88rem;white-space:normal!important;overflow-wrap:anywhere}
+.tbl table.stack td:last-child{border-bottom:0!important}
+.tbl table.stack td::before{content:attr(data-label);flex:0 0 36%;text-align:left;font-weight:600;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#7d5f20}
+.tbl table.stack td:first-child{font-weight:700;text-align:left;display:block;border-bottom:1px solid rgba(0,0,0,.15)!important}
+.tbl table.stack td:first-child::before{display:none}
+}
 .hero-cta{color:#fff!important}
 
 /* BUILD-DEC9: glance boxes on phones, compact single photos */
@@ -1202,7 +1213,7 @@ h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
   <div class="hero-slide" data-index="1"
        style="background-image:url('https://pub-073bb9ec0405497288c023970f27deee.r2.dev/Lao/Vientiane/great%20sacred%20stupa_vientiane_laos.webp');"></div>
   <div class="hero-slide" data-index="2"
-       style="background-image:url('https://pub-073bb9ec0405497288c023970f27deee.r2.dev/Sri%20Lanka/Galle/dadalla_beach.webp');"></div>
+       style="background-image:url('https://pub-073bb9ec0405497288c023970f27deee.r2.dev/Sri%20Lanka/Galle/rocky-shoreline-sunset-mahamodara-beach-galle.webp');"></div>
   <div class="hero-slide" data-index="3"
        style="background-image:url('https://pub-073bb9ec0405497288c023970f27deee.r2.dev/India/ashoka_pillar.webp');"></div>
 
@@ -1237,7 +1248,7 @@ h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
         <p>Pick a country to see its walking trips and photo galleries. Every guide is free and written by a solo traveler for solo travelers: the real cost, the real walking time between stops, and honest notes on every place. Thailand is live now, with Laos, Sri Lanka and India on the way. <a href="../trips/">Browse all walking trips →</a></p>
       </div>
       <div class="result-line fade-in">
-        <span id="countriesCount">4 countries · 1 live, 3 coming soon</span>
+        <span id="countriesCount">4 countries · 2 live, 2 coming soon</span>
         <span class="rl-hint">Tap a country to see its trips ↗</span>
       </div>
 
@@ -1296,15 +1307,15 @@ h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
         </a>
 
         <!-- SRI LANKA -->
-        <a class="country-card" href="../trips/?country=srilanka" data-country="srilanka" aria-label="Sri Lanka: guide coming soon">
+        <a class="country-card" href="../trips/?country=srilanka" data-country="srilanka" aria-label="Sri Lanka: open the beach guide and photo gallery">
           <span class="country-img">
             <span class="country-flag" aria-hidden="true">🇱🇰</span>
-            <img src="https://pub-073bb9ec0405497288c023970f27deee.r2.dev/Sri%20Lanka/Galle/dadalla_beach.webp" alt="Dadalla Beach near Galle Fort, Sri Lanka" width="800" height="600" loading="lazy" decoding="async">
+            <img src="https://pub-073bb9ec0405497288c023970f27deee.r2.dev/Sri%20Lanka/Galle/rocky-shoreline-sunset-mahamodara-beach-galle.webp" alt="Rocky shoreline sunset at Mahamodara Beach, Galle, Sri Lanka" width="800" height="600" loading="lazy" decoding="async">
             <span class="country-name">Sri Lanka</span>
           </span>
           <span class="country-body">
-            <span class="country-stats is-coming"><span><strong>Coming</strong> soon</span><span class="cs-location">Galle · Dadalla Beach</span></span>
-            <span class="country-arrow">See what&#39;s coming →</span>
+            <span class="country-stats"><span><strong>1</strong> trip live</span><span><strong>1</strong> photo gallery</span></span>
+            <span class="country-arrow">See trips →</span>
           </span>
         </a>
 
@@ -1335,7 +1346,7 @@ h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
         <div class="notes-grid">
           <article><h3>Thailand</h3><p>Live now: a free Bangkok walk through temples, Chinese shrines and a cemetery park. Nine stops, about 40 minutes of walking, free entry at every stop and about 700฿ ($20) for the whole day, room included.</p><p><a href="../trips/thailand/bangkok/sathon-temples-walk/">Read the Bangkok walk →</a> · <a href="../gallery/thailand/bangkok/sathon/">See the photos →</a></p></article>
           <article><h3>Laos</h3><p>Coming soon: Vientiane's gold-covered Great Sacred Stupa (Pha That Luang) and the grand Patuxai monument.</p></article>
-          <article><h3>Sri Lanka</h3><p>Coming soon: Dadalla Beach and the quiet coastal roads near Galle Fort.</p></article>
+          <article><h3>Sri Lanka</h3><p>Mahamodara Beach near Galle: a calm, free sea bath, baby turtles and real costs in rupees.</p></article>
           <article><h3>India</h3><p>Coming soon: the Ashoka Pillar in Bihar and the heritage sites around it.</p></article>
         </div>
       </section>
@@ -1602,9 +1613,9 @@ h2[id],h3[id],section[id],.place-sec h2{scroll-margin-top:84px}
       {
         country: 'Sri Lanka',
         countryCode: 'srilanka',
-        eyebrow: 'Countries · Sri Lanka · Coming soon',
+        eyebrow: 'Countries · Sri Lanka',
         title: 'Salt air,<br><em>quiet sand</em>',
-        lede: 'Dadalla Beach and the quiet coastal roads near Galle Fort, being written up now.'
+        lede: 'Mahamodara Beach near Galle: a calm, free sea bath, baby turtles and a 100 LKR bus ride. More south-coast guides coming.'
       },
       {
         country: 'India',
