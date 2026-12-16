@@ -64,22 +64,21 @@
   "date": "2026-12-08",
   "url": "trips/thailand/bangkok/vijit-chao-phraya-2026/",
   "label": "Wat Arun drone show Bangkok 2026 (Vijit Chao Phraya)",
-  "desc": "A Bangkok riverside festival guide featuring the free 800-drone Wat Arun drone show (7:50 PM, last nights 9 and 11 Dec), fireworks near Memorial Bridge, MRT directions and viewing spots.",
+  "desc": "A Bangkok riverside festival guide: the 800-drone Wat Arun drone show, fireworks near Memorial Bridge and the MRT route. The 2026 festival ended on 13 December; kept here as a record.",
   "image": "https://pub-073bb9ec0405497288c023970f27deee.r2.dev/thailand/bangkok/vijit-chao-phraya-2026/drone-show/vijit-chao-phraya-2026-wat-arun-hero.webp",
   "alt": "Wat Arun lit up across the Chao Phraya River for the Vijit Chao Phraya 2026 festival, Bangkok",
   "stats": [
    "<strong>Free</strong> entry",
-   "<strong>800</strong> drones, 7:50 PM",
-   "<strong>Until 13 Dec</strong>"
+   "<strong>800</strong> drones",
+   "<strong>Ended 13 Dec</strong>"
   ],
   "home": [
-   "Wed & Fri 7:50 PM",
+   "Festival ended",
    "Free show",
    "Bangkok"
   ],
-  "homeTitle": "Vijit Chao Phraya 2026: the free Wat Arun drone show",
-  "gallery": "gallery/thailand/bangkok/vijit-chao-phraya-2026/",
-  "homeOrder": 1
+  "homeTitle": "Vijit Chao Phraya 2026: the Wat Arun drone show (ended)",
+  "gallery": "gallery/thailand/bangkok/vijit-chao-phraya-2026/"
  },
  {
   "id": "khao-san-halloween-2026",
@@ -228,5 +227,33 @@
   ],
   "homeTitle": "Ayutthaya day trip from Bangkok: 10 temples, train and costs",
   "gallery": "gallery/thailand/ayutthaya/ayutthaya-historical-park/"
+ },
+ {
+  "id": "iconsiam-bangkok",
+  "status": "live",
+  "country": "thailand",
+  "countryName": "Thailand",
+  "flag": "🇹🇭",
+  "city": "bangkok",
+  "cityLabel": "Bangkok",
+  "date": "2026-12-16",
+  "url": "trips/thailand/bangkok/iconsiam-bangkok/",
+  "label": "ICONSIAM Bangkok",
+  "homeTitle": "ICONSIAM Bangkok: the cheap train route, free fountain show and real costs",
+  "desc": "A free riverside mall visit: BTS Silom and Gold Line from Siam for 60฿ one way, River Park fountain show, indoor market, floor guide and food prices.",
+  "image": "https://pub-073bb9ec0405497288c023970f27deee.r2.dev/thailand/bangkok/iconsiam/river-park-and-outdoor-spaces/iconsiam-fountain-lasers-bangkok.webp",
+  "alt": "Long row of tall blue and pink illuminated fountain jets with green laser lights during the evening water show at River Park ICONSIAM Bangkok",
+  "stats": [
+   "<strong>Free</strong> entry",
+   "<strong>60฿</strong> by train",
+   "<strong>2–3 hrs</strong>"
+  ],
+  "home": [
+   "Free entry",
+   "BTS Gold Line",
+   "Bangkok"
+  ],
+  "gallery": "gallery/thailand/bangkok/iconsiam-bangkok/",
+  "homeOrder": 1
  }
 ]

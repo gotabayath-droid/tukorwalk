@@ -32,7 +32,7 @@
   "url": "gallery/thailand/bangkok/vijit-chao-phraya-2026/",
   "label": "Wat Arun drone show 2026 photos",
   "photos": 50,
-  "desc": "The Wat Arun drone show, laser shows and fireworks over the Chao Phraya River in Bangkok: 50 original photos, free to view.",
+  "desc": "The Wat Arun drone show, laser shows and fireworks over the Chao Phraya River in Bangkok: 50 original photos from the 2026 festival, which ended on 13 December.",
   "image": "https://pub-073bb9ec0405497288c023970f27deee.r2.dev/thailand/bangkok/vijit-chao-phraya-2026/drone-show/vijit-chao-phraya-2026-fireworks-burst-finale.webp",
   "alt": "Fireworks burst over the Chao Phraya River at the Vijit Chao Phraya 2026 festival, Bangkok",
   "stats": [
@@ -165,5 +165,27 @@
    "<strong>Ayutthaya</strong>"
   ],
   "trip": "trips/thailand/ayutthaya/ayutthaya-day-trip-from-bangkok/"
+ },
+ {
+  "id": "iconsiam-bangkok",
+  "status": "live",
+  "country": "thailand",
+  "flag": "🇹🇭",
+  "city": "bangkok",
+  "cityLabel": "Bangkok",
+  "date": "2026-12-16",
+  "url": "gallery/thailand/bangkok/iconsiam-bangkok/",
+  "label": "ICONSIAM Bangkok photos",
+  "places": 12,
+  "photos": 55,
+  "desc": "ICONSIAM in photos: the free River Park fountain and laser show, golden halls and waterfalls, art, shops, Christmas lights and the way there. 55 original photos.",
+  "image": "https://pub-073bb9ec0405497288c023970f27deee.r2.dev/thailand/bangkok/iconsiam/river-park-and-outdoor-spaces/iconsiam-fountain-lasers-bangkok.webp",
+  "alt": "Long row of tall blue and pink illuminated fountain jets with green laser lights during the evening water show at River Park ICONSIAM Bangkok",
+  "stats": [
+   "<strong>55</strong> photos",
+   "<strong>Free</strong> to visit",
+   "<strong>Bangkok</strong>"
+  ],
+  "trip": "trips/thailand/bangkok/iconsiam-bangkok/"
  }
 ]
